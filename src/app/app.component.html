@@ -1,0 +1,108 @@
+<div class="coming-soon">
+
+  <!-- Fond : dégradé + grille technique + ligne de balayage -->
+  <div class="bg-radial"></div>
+  <div class="bg-grid"></div>
+  <div class="scan-line"></div>
+
+  <!-- Particules lumineuses (étincelles) -->
+  <div class="sparks" aria-hidden="true">
+    <span
+      class="spark"
+      *ngFor="let s of sparks"
+      [style.left.%]="s.left"
+      [style.width.px]="s.size"
+      [style.height.px]="s.size"
+      [style.animation-delay.s]="s.delay"
+      [style.animation-duration.s]="s.duration">
+    </span>
+  </div>
+
+  <!-- Cadre décoratif -->
+  <span class="corner corner--tl" aria-hidden="true"></span>
+  <span class="corner corner--tr" aria-hidden="true"></span>
+  <span class="corner corner--bl" aria-hidden="true"></span>
+  <span class="corner corner--br" aria-hidden="true"></span>
+
+  <!-- Sélecteur de langue -->
+  <div class="lang-switch" role="group" aria-label="Choix de la langue / Language selection">
+    <button
+      type="button"
+      class="lang-btn"
+      [class.active]="lang === 'fr'"
+      [attr.aria-pressed]="lang === 'fr'"
+      (click)="setLang('fr')">
+      FR
+    </button>
+    <span class="lang-sep" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="lang-btn"
+      [class.active]="lang === 'en'"
+      [attr.aria-pressed]="lang === 'en'"
+      (click)="setLang('en')">
+      EN
+    </button>
+  </div>
+
+  <main class="content" [class.is-switching]="switching">
+
+    <!-- Emblème : ancre + éclair (naval + électrique) -->
+    <div class="emblem" aria-hidden="true">
+      <svg class="emblem-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="1.4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <g class="ring">
+          <circle cx="50" cy="50" r="46" stroke="#92866C" stroke-width="0.6" stroke-dasharray="1.5 6" opacity="0.55" />
+        </g>
+
+        <circle cx="50" cy="50" r="38" stroke="#92866C" stroke-width="0.6" opacity="0.3" />
+
+        <line x1="50" y1="3" x2="50" y2="11" stroke="#92866C" stroke-width="1.1" />
+        <line x1="50" y1="89" x2="50" y2="97" stroke="#92866C" stroke-width="0.6" opacity="0.5" />
+        <line x1="3" y1="50" x2="11" y2="50" stroke="#92866C" stroke-width="0.6" opacity="0.5" />
+        <line x1="89" y1="50" x2="97" y2="50" stroke="#92866C" stroke-width="0.6" opacity="0.5" />
+
+        <g class="anchor" transform="translate(23,23) scale(2.25)" stroke="#92866C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="5" r="2.2" />
+          <line x1="12" y1="22" x2="12" y2="8" />
+          <path d="M5 12H2a10 10 0 0 0 20 0h-3" />
+          <line x1="8" y1="12" x2="16" y2="12" />
+        </g>
+
+        <g class="bolt" transform="translate(46,45) scale(1.55) rotate(-8)" filter="url(#glow)">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="#B8AC8E" />
+        </g>
+      </svg>
+    </div>
+
+    <p class="overline">{{ content.overline }}</p>
+
+    <h1 class="headline">
+      <span class="headline-word">{{ content.word1 }}</span>
+      <span class="headline-word">{{ content.word2 }}</span>
+    </h1>
+
+    <div class="divider" aria-hidden="true">
+      <span class="divider-line"></span>
+      <span class="divider-dot"></span>
+      <span class="divider-line"></span>
+    </div>
+
+    <p class="subtitle">{{ content.subtitle }}</p>
+
+  </main>
+
+  <footer class="footer">
+    <span>&copy; {{ year }} · {{ content.footer }}</span>
+  </footer>
+
+</div>
