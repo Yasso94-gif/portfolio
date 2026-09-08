@@ -1,529 +1,573 @@
 <div class="site">
 
-  <!-- En-tête fixe : logo + sélecteur de langue -->
+  <!-- Symboles SVG partagés -->
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"></path>
+    </symbol>
+  </svg>
+
+  <!-- En-tête fixe : logo + navigation + sélecteur de langue -->
   <header class="site-header">
-    <div class="brand">
+    <a class="brand" href="#hero" (click)="$event.preventDefault(); goTo('hero')">
       <img class="brand-icon" src="assets/brand/navelectron-icon.png" alt="" aria-hidden="true">
       <span class="brand-name">Navelectron</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="nav-link" href="#hero" (click)="$event.preventDefault(); goTo('hero')">{{ content.nav.accueil }}</a>
+      <a class="nav-link" href="#services" (click)="$event.preventDefault(); goTo('services')">{{ content.nav.services
+        }}</a>
+      <a class="nav-link" href="#news" (click)="$event.preventDefault(); goTo('news')">{{ content.nav.news }}</a>
+      <a class="nav-link" href="#realisations" (click)="$event.preventDefault(); goTo('realisations')">{{
+        content.nav.realisations }}</a>
+      <a class="nav-link" href="#contact" (click)="$event.preventDefault(); goTo('contact')">{{ content.nav.contact
+        }}</a>
+    </nav>
+
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Choix de la langue / Language selection">
+        <button type="button" class="lang-btn" [class.active]="lang === 'fr'" [attr.aria-pressed]="lang === 'fr'"
+          (click)="setLang('fr')">
+          FR
+        </button>
+        <span class="lang-sep" aria-hidden="true"></span>
+        <button type="button" class="lang-btn" [class.active]="lang === 'en'" [attr.aria-pressed]="lang === 'en'"
+          (click)="setLang('en')">
+          EN
+        </button>
+      </div>
+
+      <button type="button" class="nav-toggle" [class.open]="mobileNavOpen" (click)="toggleMobileNav()"
+        aria-label="Menu">
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
     </div>
 
-    <div class="lang-switch" role="group" aria-label="Choix de la langue / Language selection">
-      <button
-        type="button"
-        class="lang-btn"
-        [class.active]="lang === 'fr'"
-        [attr.aria-pressed]="lang === 'fr'"
-        (click)="setLang('fr')">
-        FR
-      </button>
-      <span class="lang-sep" aria-hidden="true"></span>
-      <button
-        type="button"
-        class="lang-btn"
-        [class.active]="lang === 'en'"
-        [attr.aria-pressed]="lang === 'en'"
-        (click)="setLang('en')">
-        EN
-      </button>
-    </div>
+    <nav class="mobile-nav-panel" [class.open]="mobileNavOpen" aria-label="Navigation mobile">
+      <a class="mobile-nav-link" href="#hero" (click)="$event.preventDefault(); goTo('hero')">{{ content.nav.accueil
+        }}</a>
+      <a class="mobile-nav-link" href="#services" (click)="$event.preventDefault(); goTo('services')">{{
+        content.nav.services }}</a>
+      <a class="mobile-nav-link" href="#news" (click)="$event.preventDefault(); goTo('news')">{{ content.nav.news }}</a>
+      <a class="mobile-nav-link" href="#realisations" (click)="$event.preventDefault(); goTo('realisations')">{{
+        content.nav.realisations }}</a>
+      <a class="mobile-nav-link" href="#contact" (click)="$event.preventDefault(); goTo('contact')">{{
+        content.nav.contact }}</a>
+    </nav>
   </header>
 
   <main>
-    <section class="hero" id="hero">
+    <ng-container *ngIf="currentView === 'home'">
+      <section class="hero" id="hero">
 
-      <!-- Photo de fond : catamaran solaire -->
-      <div class="hero-bg" aria-hidden="true">
-        <img class="hero-bg-img" src="assets/photos portfolio/64 solaire 1.jpg" alt="">
-        <div class="hero-bg-veil"></div>
-      </div>
-
-      <!-- Fond technique : grille + ligne de balayage -->
-      <div class="bg-grid" aria-hidden="true"></div>
-      <div class="scan-line" aria-hidden="true"></div>
-
-      <!-- Particules lumineuses -->
-      <div class="sparks" aria-hidden="true">
-        <span
-          class="spark"
-          *ngFor="let s of sparks"
-          [style.left.%]="s.left"
-          [style.width.px]="s.size"
-          [style.height.px]="s.size"
-          [style.animation-delay.s]="s.delay"
-          [style.animation-duration.s]="s.duration">
-        </span>
-      </div>
-
-      <!-- Cadre décoratif -->
-      <span class="corner corner--tl" aria-hidden="true"></span>
-      <span class="corner corner--tr" aria-hidden="true"></span>
-      <span class="corner corner--bl" aria-hidden="true"></span>
-      <span class="corner corner--br" aria-hidden="true"></span>
-
-      <div class="hero-content" [class.is-switching]="switching">
-
-        <!-- Emblème radar + logo -->
-        <div class="emblem" aria-hidden="true">
-          <svg class="emblem-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <g class="ring">
-              <circle cx="50" cy="50" r="46" stroke="#92866C" stroke-width="0.6" stroke-dasharray="1.5 6" opacity="0.55" />
-            </g>
-            <circle cx="50" cy="50" r="38" stroke="#92866C" stroke-width="0.6" opacity="0.3" />
-            <line x1="50" y1="3" x2="50" y2="11" stroke="#92866C" stroke-width="1.1" />
-            <line x1="50" y1="89" x2="50" y2="97" stroke="#92866C" stroke-width="0.6" opacity="0.5" />
-            <line x1="3" y1="50" x2="11" y2="50" stroke="#92866C" stroke-width="0.6" opacity="0.5" />
-            <line x1="89" y1="50" x2="97" y2="50" stroke="#92866C" stroke-width="0.6" opacity="0.5" />
-          </svg>
-          <img class="emblem-logo" src="assets/brand/navelectron-icon.png" alt="Navelectron">
+        <!-- Photo de fond : catamaran solaire -->
+        <div class="hero-bg" aria-hidden="true">
+          <img class="hero-bg-img" src="assets/site/hero.png" alt="">
+          <div class="hero-bg-veil"></div>
         </div>
 
-        <p class="brand-title">{{ content.hero.brand }}</p>
+        <!-- Fond technique : grille + ligne de balayage -->
+        <div class="bg-grid" aria-hidden="true"></div>
+        <div class="scan-line" aria-hidden="true"></div>
 
-        <h1 class="headline">
-          <span class="headline-line">{{ content.hero.titleLine1 }}</span>
-          <span class="headline-line headline-line--accent">{{ content.hero.titleLine2 }}</span>
-        </h1>
-
-        <div class="divider" aria-hidden="true">
-          <span class="divider-line"></span>
-          <span class="divider-dot"></span>
-          <span class="divider-line"></span>
+        <!-- Particules lumineuses -->
+        <div class="sparks" aria-hidden="true">
+          <span class="spark" *ngFor="let s of sparks" [style.left.%]="s.left" [style.width.px]="s.size"
+            [style.height.px]="s.size" [style.animation-delay.s]="s.delay" [style.animation-duration.s]="s.duration">
+          </span>
         </div>
 
-        <p class="hero-name">{{ content.hero.name }}</p>
-        <p class="hero-role">{{ content.hero.role }}</p>
+        <!-- Cadre décoratif -->
+        <span class="corner corner--tl" aria-hidden="true"></span>
+        <span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--bl" aria-hidden="true"></span>
+        <span class="corner corner--br" aria-hidden="true"></span>
 
-      </div>
+        <div class="hero-content" [class.is-switching]="switching">
 
-      <div class="scroll-cue" aria-hidden="true">
-        <span class="scroll-cue-label">{{ content.hero.scrollHint }}</span>
-        <span class="scroll-cue-line"><span class="scroll-cue-dot"></span></span>
-      </div>
-
-    </section>
-
-    <!-- ===== Diapo 2 : Fondation de la marque ===== -->
-    <section class="section section--foundation" id="foundation">
-      <div class="section-bg" aria-hidden="true"></div>
-      <div class="bg-grid" aria-hidden="true"></div>
-      <div class="section-inner">
-        <p class="section-label reveal">{{ content.foundation.label }}</p>
-        <h2 class="section-heading reveal reveal--d1">{{ content.foundation.heading }}</h2>
-        <p class="section-lead reveal reveal--d2">{{ content.foundation.lead }}</p>
-
-        <div class="pillars">
-          <div
-            class="pillar reveal"
-            [class.reveal--d1]="i === 0"
-            [class.reveal--d2]="i === 1"
-            [class.reveal--d3]="i === 2"
-            *ngFor="let p of content.foundation.pillars; let i = index; trackBy: trackByIndex">
-            <span class="pillar-icon" aria-hidden="true">
-              <svg *ngIf="i === 0" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="7" width="17" height="10" rx="1.6"></rect>
-                <line x1="21" y1="10.3" x2="21" y2="13.7"></line>
-                <path d="M11.6 8.7 8.8 12.9h2.3L9.6 16.3 14.4 11.3h-2.3L11.6 8.7Z" fill="#B8AC8E" stroke="none"></path>
-              </svg>
-              <svg *ngIf="i === 1" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"></circle>
-                <circle cx="12" cy="12" r="8.5"></circle>
-                <line x1="12" y1="3.5" x2="12" y2="9"></line>
-                <line x1="12" y1="15" x2="12" y2="20.5"></line>
-                <line x1="3.5" y1="12" x2="9" y2="12"></line>
-                <line x1="15" y1="12" x2="20.5" y2="12"></line>
-                <line x1="6.1" y1="6.1" x2="9.8" y2="9.8"></line>
-                <line x1="14.2" y1="14.2" x2="17.9" y2="17.9"></line>
-                <line x1="17.9" y1="6.1" x2="14.2" y2="9.8"></line>
-                <line x1="9.8" y1="14.2" x2="6.1" y2="17.9"></line>
-              </svg>
-              <svg *ngIf="i === 2" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3 20 7.5V16.5L12 21 4 16.5V7.5Z"></path>
-                <path d="M12 12 20 7.5M12 12 4 7.5M12 12V21"></path>
-              </svg>
-            </span>
-            <h3 class="pillar-title">{{ p.title }}</h3>
-            <p class="pillar-text">{{ p.text }}</p>
+          <!-- Emblème radar + logo -->
+          <div class="emblem" aria-hidden="true">
+            <svg class="emblem-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g class="ring">
+                <circle cx="50" cy="50" r="46" stroke="#92866C" stroke-width="0.6" stroke-dasharray="1.5 6"
+                  opacity="0.55" />
+              </g>
+              <circle cx="50" cy="50" r="38" stroke="#92866C" stroke-width="0.6" opacity="0.3" />
+              <line x1="50" y1="3" x2="50" y2="11" stroke="#92866C" stroke-width="1.1" />
+              <line x1="50" y1="89" x2="50" y2="97" stroke="#92866C" stroke-width="0.6" opacity="0.5" />
+              <line x1="3" y1="50" x2="11" y2="50" stroke="#92866C" stroke-width="0.6" opacity="0.5" />
+              <line x1="89" y1="50" x2="97" y2="50" stroke="#92866C" stroke-width="0.6" opacity="0.5" />
+            </svg>
+            <img class="emblem-logo" src="assets/brand/navelectron-icon.png" alt="Navelectron">
           </div>
-        </div>
 
-        <figure class="figure figure--standalone reveal reveal--d3">
-          <div class="figure-frame">
-            <img [src]="content.foundation.figure.image" [alt]="content.foundation.figure.caption" class="figure-img">
+          <p class="brand-title">{{ content.hero.brand }}</p>
+
+          <h1 class="headline">
+            <span class="headline-line">{{ content.hero.titleLine1 }}</span>
+            <span class="headline-line headline-line--accent">{{ content.hero.titleLine2 }}</span>
+          </h1>
+
+          <div class="divider" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-dot"></span>
+            <span class="divider-line"></span>
           </div>
-          <figcaption class="figure-caption">{{ content.foundation.figure.caption }}</figcaption>
-        </figure>
-      </div>
-    </section>
 
-    <!-- ===== Diapo 3 : À propos ===== -->
-    <section class="section section--about" id="about">
-      <div class="section-bg" aria-hidden="true"></div>
-      <div class="bg-grid" aria-hidden="true"></div>
-      <div class="section-inner">
-        <p class="section-label reveal">{{ content.about.label }}</p>
-        <h2 class="section-heading reveal reveal--d1">{{ content.about.heading }}</h2>
-        <p class="section-lead reveal reveal--d2">{{ content.about.lead }}</p>
+          <p class="hero-name">{{ content.hero.name }}</p>
+          <p class="hero-role">{{ content.hero.role }}</p>
 
-        <div class="vessels">
-          <div
-            class="vessel reveal"
-            [class.reveal--d1]="i === 0"
-            [class.reveal--d2]="i === 1"
-            [class.reveal--d3]="i === 2"
-            *ngFor="let v of content.about.vessels; let i = index; trackBy: trackByIndex">
-            <div class="vessel-frame">
-              <img [src]="v.image" [alt]="v.title" class="vessel-img">
-            </div>
-            <h3 class="vessel-title">{{ v.title }}</h3>
-          </div>
         </div>
 
-        <div class="figures">
-          <figure
-            class="figure reveal"
-            [class.reveal--d1]="fi === 0"
-            [class.reveal--d2]="fi === 1"
-            *ngFor="let f of content.about.figures; let fi = index; trackBy: trackByIndex">
-            <div class="figure-frame">
-              <img [src]="f.image" [alt]="f.caption" class="figure-img">
-            </div>
-            <figcaption class="figure-caption">{{ f.caption }}</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+        <a class="scroll-cue" href="#about" aria-hidden="true">
+          <span class="scroll-cue-label">{{ content.hero.scrollHint }}</span>
+          <span class="scroll-cue-line"><span class="scroll-cue-dot"></span></span>
+        </a>
 
-    <!-- ===== Diapo 4 : Méthodologie ===== -->
-    <section class="section section--methodology" id="methodology">
-      <div class="section-bg" aria-hidden="true"></div>
-      <div class="bg-grid" aria-hidden="true"></div>
-      <div class="section-inner">
-        <p class="section-label reveal">{{ content.methodology.label }}</p>
-        <h2 class="section-heading reveal reveal--d1">{{ content.methodology.heading }}</h2>
+      </section>
 
-        <div class="steps">
-          <div
-            class="step reveal"
-            [class.reveal--d1]="i === 0" [class.reveal--d2]="i === 1" [class.reveal--d3]="i === 2"
-            [class.reveal--d4]="i === 3" [class.reveal--d5]="i === 4" [class.reveal--d6]="i === 5"
-            *ngFor="let s of content.methodology.steps; let i = index; trackBy: trackByIndex">
-            <span class="step-dot" aria-hidden="true"></span>
-            <span class="step-number">{{ s.number }}</span>
-            <h3 class="step-title">{{ s.title }}</h3>
-          </div>
-        </div>
-      </div>
-    </section>
+      <!-- ===== À propos ===== -->
+      <section class="section section--about" id="about">
+        <div class="bg-grid" aria-hidden="true"></div>
+        <div class="section-inner section-inner--split">
+          <div class="split split--alt">
+            <figure class="split-media reveal">
+              <img [src]="content.about.photo" [alt]="content.about.heading" class="split-media-img">
+              <button type="button" class="zoom-btn" (click)="$event.stopPropagation(); openLightbox(content.about.photo, content.about.heading)" aria-label="Agrandir l'image"><svg><use href="#icon-expand"></use></svg></button>
+            </figure>
+            <div class="split-content">
+              <p class="section-label reveal">{{ content.about.label }}</p>
+              <h2 class="section-heading reveal reveal--d1">{{ content.about.heading }}</h2>
 
-    <!-- ===== Diapo 5 : Expertise clé — Énergie ===== -->
-    <section class="section section--energy" id="energy">
-      <div class="section-photo" aria-hidden="true">
-        <img [src]="content.energy.photo" alt="">
-      </div>
-      <div class="section-bg" aria-hidden="true"></div>
-      <div class="bg-grid" aria-hidden="true"></div>
-      <div class="section-inner">
-        <p class="section-label reveal">{{ content.energy.label }}</p>
-        <h2 class="section-heading reveal reveal--d1">{{ content.energy.heading }}</h2>
-
-        <div class="pillars pillars--four">
-          <div
-            class="pillar reveal"
-            [class.reveal--d1]="i === 0" [class.reveal--d2]="i === 1" [class.reveal--d3]="i === 2" [class.reveal--d4]="i === 3"
-            *ngFor="let it of content.energy.items; let i = index; trackBy: trackByIndex">
-            <span class="pillar-icon" aria-hidden="true">
-              <svg *ngIf="i === 0" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 16a8 8 0 1 1 16 0"></path>
-                <line x1="12" y1="16" x2="16" y2="10"></line>
-                <circle cx="12" cy="16" r="1.3" fill="#B8AC8E" stroke="none"></circle>
-              </svg>
-              <svg *ngIf="i === 1" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="8" y="5" width="8" height="16" rx="1.4"></rect>
-                <rect x="10.4" y="2.3" width="3.2" height="2.4" rx="0.5" fill="#B8AC8E" stroke="none"></rect>
-                <path d="M13 8.3 10.4 13h2L11.4 17.6 15 12h-2L13 8.3Z" fill="#B8AC8E" stroke="none"></path>
-              </svg>
-              <svg *ngIf="i === 2" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M8 3v4M13 3v4"></path>
-                <path d="M6.5 7h8v4.5a4 4 0 0 1-4 4 4 4 0 0 1-4-4V7Z"></path>
-                <path d="M10.5 15.5V21"></path>
-              </svg>
-              <svg *ngIf="i === 3" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3 19 6v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"></path>
-                <path d="M13 8 10 13h2l-1 4 4-6h-2l0-3Z" fill="#B8AC8E" stroke="none"></path>
-              </svg>
-            </span>
-            <h3 class="pillar-title">{{ it.title }}</h3>
-            <p class="pillar-text">{{ it.text }}</p>
-          </div>
-        </div>
-
-        <div class="callout reveal reveal--d5">
-          <p class="callout-label">{{ content.energy.callout.label }}</p>
-          <p class="callout-text">{{ content.energy.callout.text }}</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Diapo 6 : Expertise clé — Solaire ===== -->
-    <section class="section section--solar" id="solar">
-      <div class="section-photo" aria-hidden="true">
-        <img [src]="content.solar.photo" alt="">
-      </div>
-      <div class="bg-grid" aria-hidden="true"></div>
-      <div class="section-inner">
-        <p class="section-label reveal">{{ content.solar.label }}</p>
-        <h2 class="section-heading reveal reveal--d1">{{ content.solar.heading }}</h2>
-
-        <div class="pillars">
-          <div
-            class="pillar reveal"
-            [class.reveal--d1]="i === 0" [class.reveal--d2]="i === 1" [class.reveal--d3]="i === 2"
-            *ngFor="let it of content.solar.items; let i = index; trackBy: trackByIndex">
-            <span class="pillar-icon" aria-hidden="true">
-              <svg *ngIf="i === 0" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="6" width="18" height="12" rx="1"></rect>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-                <line x1="3" y1="14" x2="21" y2="14"></line>
-                <line x1="9" y1="6" x2="9" y2="18"></line>
-                <line x1="15" y1="6" x2="15" y2="18"></line>
-              </svg>
-              <svg *ngIf="i === 1" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="4"></circle>
-                <line x1="12" y1="2" x2="12" y2="5"></line>
-                <line x1="12" y1="19" x2="12" y2="22"></line>
-                <line x1="2" y1="12" x2="5" y2="12"></line>
-                <line x1="19" y1="12" x2="22" y2="12"></line>
-                <line x1="4.9" y1="4.9" x2="7" y2="7"></line>
-                <line x1="17" y1="17" x2="19.1" y2="19.1"></line>
-                <line x1="4.9" y1="19.1" x2="7" y2="17"></line>
-                <line x1="17" y1="7" x2="19.1" y2="4.9"></line>
-              </svg>
-              <svg *ngIf="i === 2" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="6" y="6" width="12" height="12" rx="1.5"></rect>
-                <line x1="9" y1="3" x2="9" y2="6"></line>
-                <line x1="15" y1="3" x2="15" y2="6"></line>
-                <line x1="9" y1="18" x2="9" y2="21"></line>
-                <line x1="15" y1="18" x2="15" y2="21"></line>
-                <line x1="3" y1="9" x2="6" y2="9"></line>
-                <line x1="3" y1="15" x2="6" y2="15"></line>
-                <line x1="18" y1="9" x2="21" y2="9"></line>
-                <line x1="18" y1="15" x2="21" y2="15"></line>
-              </svg>
-            </span>
-            <h3 class="pillar-title">{{ it.title }}</h3>
-            <p class="pillar-text">{{ it.text }}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Diapo 7 : Expertise clé — Distribution & Contrôle ===== -->
-    <section class="section section--distribution" id="distribution">
-      <div class="section-bg" aria-hidden="true"></div>
-      <div class="bg-grid" aria-hidden="true"></div>
-      <div class="section-inner">
-        <p class="section-label reveal">{{ content.distribution.label }}</p>
-        <h2 class="section-heading reveal reveal--d1">{{ content.distribution.heading }}</h2>
-
-        <div class="compare">
-          <div
-            class="compare-card reveal"
-            [class.reveal--d2]="ci === 0" [class.reveal--d3]="ci === 1"
-            *ngFor="let it of content.distribution.items; let ci = index; trackBy: trackByIndex">
-            <h3 class="compare-title">{{ it.title }}</h3>
-            <ul class="compare-list">
-              <li *ngFor="let pt of it.points">{{ pt }}</li>
-            </ul>
-            <div class="figure-frame compare-figure">
-              <img [src]="it.image" [alt]="it.title" class="figure-img">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Diapo 8 : Expérience Yacht Intelligent ===== -->
-    <section class="section section--smart" id="smart">
-      <div class="section-photo section-photo--left" aria-hidden="true">
-        <img [src]="content.smart.photo" alt="">
-      </div>
-      <div class="section-bg" aria-hidden="true"></div>
-      <div class="bg-grid" aria-hidden="true"></div>
-      <div class="section-inner">
-        <p class="section-label reveal">{{ content.smart.label }}</p>
-        <h2 class="section-heading reveal reveal--d1">{{ content.smart.heading }}</h2>
-
-        <div class="pillars pillars--four">
-          <div
-            class="pillar reveal"
-            [class.reveal--d1]="i === 0" [class.reveal--d2]="i === 1" [class.reveal--d3]="i === 2" [class.reveal--d4]="i === 3"
-            *ngFor="let it of content.smart.items; let i = index; trackBy: trackByIndex">
-            <span class="pillar-icon" aria-hidden="true">
-              <svg *ngIf="i === 0" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 18h6"></path>
-                <path d="M10 21h4"></path>
-                <path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"></path>
-              </svg>
-              <svg *ngIf="i === 1" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="6" y="4" width="12" height="16" rx="1.5"></rect>
-                <line x1="6" y1="10" x2="18" y2="10"></line>
-                <line x1="6" y1="14" x2="18" y2="14" stroke-opacity="0.5"></line>
-              </svg>
-              <svg *ngIf="i === 2" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path>
-              </svg>
-              <svg *ngIf="i === 3" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="4" y1="7" x2="20" y2="7"></line>
-                <circle cx="9" cy="7" r="1.8" fill="#B8AC8E" stroke="none"></circle>
-                <line x1="4" y1="12" x2="20" y2="12"></line>
-                <circle cx="15" cy="12" r="1.8" fill="#B8AC8E" stroke="none"></circle>
-                <line x1="4" y1="17" x2="20" y2="17"></line>
-                <circle cx="11" cy="17" r="1.8" fill="#B8AC8E" stroke="none"></circle>
-              </svg>
-            </span>
-            <h3 class="pillar-title">{{ it.title }}</h3>
-            <p class="pillar-text">{{ it.text }}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Diapo 9 : Intégration Ingénierie ===== -->
-    <section class="section section--engineering" id="engineering">
-      <div class="bg-grid" aria-hidden="true"></div>
-      <div class="section-inner section-inner--split">
-        <div class="split">
-          <figure class="split-media reveal">
-            <img [src]="content.engineering.photo" [alt]="content.engineering.label" class="split-media-img">
-          </figure>
-
-          <div class="split-content">
-            <p class="section-label reveal">{{ content.engineering.label }}</p>
-            <h2 class="section-heading reveal reveal--d1">{{ content.engineering.heading }}</h2>
-
-            <div class="split-list">
-              <div
-                class="split-item reveal"
-                [class.reveal--d1]="i === 0" [class.reveal--d2]="i === 1" [class.reveal--d3]="i === 2" [class.reveal--d4]="i === 3"
-                *ngFor="let it of content.engineering.items; let i = index; trackBy: trackByIndex">
-                <span class="split-item-icon" aria-hidden="true">
-                  <svg *ngIf="i === 0" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="8" r="2"></circle>
-                    <path d="M12 10 6 20M12 10l6 10M6 20h12"></path>
-                  </svg>
-                  <svg *ngIf="i === 1" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="8"></circle>
-                    <ellipse cx="12" cy="12" rx="8" ry="3"></ellipse>
-                    <ellipse cx="12" cy="12" rx="3" ry="8"></ellipse>
-                  </svg>
-                  <svg *ngIf="i === 2" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 19c4 0 4-6 8-6s4-6 8-6"></path>
-                    <circle cx="4" cy="19" r="1.4" fill="#B8AC8E" stroke="none"></circle>
-                    <circle cx="20" cy="7" r="1.4" fill="#B8AC8E" stroke="none"></circle>
-                  </svg>
-                  <svg *ngIf="i === 3" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12Z"></path>
-                    <circle cx="12" cy="9" r="2.3"></circle>
-                  </svg>
-                </span>
-                <div>
-                  <h3 class="split-item-title">{{ it.title }}</h3>
-                  <p class="split-item-text">{{ it.text }}</p>
-                </div>
+              <div class="about-text">
+                <p class="about-paragraph reveal" [class.reveal--d2]="pi === 0" [class.reveal--d3]="pi === 1"
+                  [class.reveal--d4]="pi === 2"
+                  *ngFor="let para of content.about.paragraphs; let pi = index; trackBy: trackByIndex">
+                  {{ para }}
+                </p>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== Diapo 10 : Livrables de Production ===== -->
-    <section class="section section--production" id="production">
-      <div class="section-bg" aria-hidden="true"></div>
+      <!-- ===== Services : introduction ===== -->
+      <section class="section section--services-intro" id="services">
+        <div class="section-bg" aria-hidden="true"></div>
+        <div class="bg-grid" aria-hidden="true"></div>
+        <div class="section-inner">
+          <p class="section-label reveal">{{ content.servicesIntro.label }}</p>
+          <h2 class="section-heading reveal reveal--d1">{{ content.servicesIntro.heading }}</h2>
+          <p class="section-lead reveal reveal--d2">{{ content.servicesIntro.lead }}</p>
+
+          <div class="service-cards">
+            <a class="service-card reveal" [class.reveal--d3]="i === 0" [class.reveal--d4]="i === 1"
+              [class.reveal--d5]="i === 2" href="#services" (click)="$event.preventDefault(); goToServiceView(it.key)"
+              *ngFor="let it of content.servicesIntro.items; let i = index; trackBy: trackByIndex">
+              <span class="service-card-icon">
+                <img [src]="it.icon" [alt]="it.title">
+              </span>
+              <h3 class="service-card-title">{{ it.title }}</h3>
+              <span class="service-card-cta">{{ it.cta }} →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Chiffres clés ===== -->
+      <section class="section section--stats" id="stats">
+        <div class="bg-grid" aria-hidden="true"></div>
+        <div class="section-inner">
+          <p class="section-label reveal">{{ content.stats.label }}</p>
+          <h2 class="section-heading reveal reveal--d1 stats-trigger">{{ content.stats.heading }}</h2>
+
+          <div class="stats-grid">
+            <div class="stat reveal" [class.reveal--d2]="i === 0" [class.reveal--d3]="i === 1"
+              [class.reveal--d4]="i === 2" *ngFor="let it of content.stats.items; let i = index; trackBy: trackByIndex">
+              <p class="stat-value">{{ statValues[i] }}<span class="stat-suffix">{{ it.suffix }}</span></p>
+              <p class="stat-label">{{ it.label }}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Bureau d'étude ===== -->
+      <section class="section section--bureau" id="bureau-etude">
+        <div class="section-bg" aria-hidden="true"></div>
+        <div class="bg-grid" aria-hidden="true"></div>
+        <div class="section-inner">
+          <p class="section-label reveal">{{ content.bureauEtude.label }}</p>
+          <h2 class="section-heading reveal reveal--d1">{{ content.bureauEtude.heading }}</h2>
+
+          <div class="about-text about-text--narrow">
+            <p class="about-paragraph reveal" [class.reveal--d2]="pi === 0" [class.reveal--d3]="pi === 1"
+              *ngFor="let para of content.bureauEtude.paragraphs; let pi = index; trackBy: trackByIndex">
+              {{ para }}
+            </p>
+          </div>
+
+          <p class="logo-row-label reveal reveal--d4">{{ content.bureauEtude.toolsLabel }}</p>
+          <div class="logo-row">
+            <span class="logo-chip reveal" [class.reveal--d5]="true"
+              *ngFor="let t of content.bureauEtude.tools; trackBy: trackByIndex">
+              <img class="logo-chip-img" [src]="t.image" [alt]="t.name">
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Actualités (teaser) ===== -->
+      <section class="section section--news" id="news">
+        <div class="bg-grid" aria-hidden="true"></div>
+        <div class="section-inner section-inner--split">
+          <div class="split">
+            <figure class="split-media reveal">
+              <img [src]="content.news.image" [alt]="content.news.heading" class="split-media-img">
+              <button type="button" class="zoom-btn" (click)="$event.stopPropagation(); openLightbox(content.news.image, content.news.heading)" aria-label="Agrandir l'image"><svg><use href="#icon-expand"></use></svg></button>
+            </figure>
+
+            <div class="split-content">
+              <p class="section-label reveal">{{ content.news.label }}</p>
+              <h2 class="section-heading reveal reveal--d1">{{ content.news.heading }}</h2>
+              <p class="split-lead reveal reveal--d2">{{ content.news.excerpt }}</p>
+              <a class="btn-gold reveal reveal--d3" href="#news" (click)="$event.preventDefault(); goTo('news')">{{
+                content.news.cta }}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Contact ===== -->
+      <section class="section section--contact" id="contact">
+        <div class="section-bg" aria-hidden="true"></div>
+        <div class="bg-grid" aria-hidden="true"></div>
+        <div class="section-inner section-inner--narrow">
+          <p class="section-label reveal">{{ content.contact.label }}</p>
+          <h2 class="section-heading reveal reveal--d1">{{ content.contact.heading }}</h2>
+          <p class="section-lead reveal reveal--d2">{{ content.contact.lead }}</p>
+
+          <form class="contact-form reveal reveal--d3" #contactForm
+            (submit)="$event.preventDefault(); sendMail(contactForm)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="firstName">{{ content.contact.firstName }}</label>
+                <input class="form-input" type="text" id="firstName" name="firstName" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lastName">{{ content.contact.lastName }}</label>
+                <input class="form-input" type="text" id="lastName" name="lastName" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="company">{{ content.contact.company }} <span class="form-optional">{{
+                    content.contact.companyOptional }}</span></label>
+                <input class="form-input" type="text" id="company" name="company">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">{{ content.contact.email }}</label>
+                <input class="form-input" type="email" id="email" name="email" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="subject">{{ content.contact.subject }}</label>
+              <input class="form-input" type="text" id="subject" name="subject" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">{{ content.contact.message }}</label>
+              <textarea class="form-input form-textarea" id="message" name="message" rows="5" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-gold form-submit">{{ content.contact.submit }}</button>
+          </form>
+        </div>
+      </section>
+    </ng-container>
+
+    <!-- ===== Services : détail (page dédiée, accessible via la nav ou les boutons de service) ===== -->
+    <section class="section section--services-detail" id="services-detail" *ngIf="currentView === 'services'">
       <div class="bg-grid" aria-hidden="true"></div>
       <div class="section-inner">
-        <p class="section-label reveal">{{ content.production.label }}</p>
-        <h2 class="section-heading reveal reveal--d1">{{ content.production.heading }}</h2>
-        <p class="section-lead reveal reveal--d2">{{ content.production.lead }}</p>
+        <a class="view-back reveal" href="#hero" (click)="$event.preventDefault(); goTo('hero')">&larr; {{
+          content.nav.accueil }}</a>
 
-        <div class="pillars pillars--four">
-          <div
-            class="pillar reveal"
-            [class.reveal--d1]="i === 0" [class.reveal--d2]="i === 1" [class.reveal--d3]="i === 2" [class.reveal--d4]="i === 3"
-            *ngFor="let it of content.production.items; let i = index; trackBy: trackByIndex">
-            <span class="pillar-icon" aria-hidden="true">
-              <svg *ngIf="i === 0" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <circle cx="7" cy="12" r="1.6"></circle>
-                <circle cx="12" cy="12" r="1.6"></circle>
-                <circle cx="17" cy="12" r="1.6"></circle>
-              </svg>
-              <svg *ngIf="i === 1" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="5" y="3" width="14" height="18" rx="1.5"></rect>
-                <line x1="8" y1="8" x2="16" y2="8"></line>
-                <line x1="8" y1="12" x2="16" y2="12"></line>
-                <line x1="8" y1="16" x2="13" y2="16"></line>
-              </svg>
-              <svg *ngIf="i === 2" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="4" y1="7" x2="20" y2="7"></line>
-                <circle cx="9" cy="7" r="1.4" fill="#B8AC8E" stroke="none"></circle>
-                <line x1="4" y1="12" x2="20" y2="12"></line>
-                <circle cx="15" cy="12" r="1.4" fill="#B8AC8E" stroke="none"></circle>
-                <line x1="4" y1="17" x2="20" y2="17"></line>
-                <circle cx="9" cy="17" r="1.4" fill="#B8AC8E" stroke="none"></circle>
-              </svg>
-              <svg *ngIf="i === 3" viewBox="0 0 24 24" fill="none" stroke="#B8AC8E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"></path>
-                <path d="M3 8l9 5 9-5M12 13v8"></path>
-              </svg>
+        <div class="service-tabs reveal">
+          <button type="button" class="service-tab" [class.active]="activeService === 'electrique'"
+            (click)="setActiveService('electrique')">
+            {{ content.servicesDetail.tabElectrique }}
+          </button>
+          <button type="button" class="service-tab" [class.active]="activeService === 'electronique'"
+            (click)="setActiveService('electronique')">
+            {{ content.servicesDetail.tabElectronique }}
+          </button>
+          <button type="button" class="service-tab" [class.active]="activeService === 'electromecanique'"
+            (click)="setActiveService('electromecanique')">
+            {{ content.servicesDetail.tabElectromecanique }}
+          </button>
+        </div>
+
+        <!-- ---- Électrique ---- -->
+        <div class="service-panel" *ngIf="activeService === 'electrique'">
+          <div class="service-hero reveal">
+            <img [src]="content.servicesDetail.electrique.heroImage" alt="">
+            <h3 class="service-hero-heading">{{ content.servicesDetail.electrique.heading }}</h3>
+          </div>
+
+          <p class="logo-row-label reveal">{{ content.servicesDetail.electrique.equipmentLabel }}</p>
+          <div class="logo-row">
+            <span class="logo-chip reveal"
+              *ngFor="let eq of content.servicesDetail.electrique.equipment; trackBy: trackByIndex">
+              <img class="logo-chip-img" [src]="eq.image" [alt]="eq.name">
             </span>
-            <h3 class="pillar-title">{{ it.title }}</h3>
-            <p class="pillar-text">{{ it.text }}</p>
+          </div>
+
+          <div class="split split--alt">
+            <figure class="split-media reveal">
+              <img [src]="content.servicesDetail.electrique.powerStudy.image" alt="" class="split-media-img">
+              <button type="button" class="zoom-btn" (click)="$event.stopPropagation(); openLightbox(content.servicesDetail.electrique.powerStudy.image, content.servicesDetail.electrique.powerStudy.heading)" aria-label="Agrandir l'image"><svg><use href="#icon-expand"></use></svg></button>
+            </figure>
+            <div class="split-content">
+              <h3 class="split-block-heading reveal">{{ content.servicesDetail.electrique.powerStudy.heading }}</h3>
+              <ul class="bullet-list">
+                <li class="bullet-item reveal"
+                  *ngFor="let pt of content.servicesDetail.electrique.powerStudy.items; trackBy: trackByIndex">{{ pt }}
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="split">
+            <figure class="split-media reveal">
+              <img [src]="content.servicesDetail.electrique.selection.image" alt="" class="split-media-img">
+              <button type="button" class="zoom-btn" (click)="$event.stopPropagation(); openLightbox(content.servicesDetail.electrique.selection.image, content.servicesDetail.electrique.selection.heading)" aria-label="Agrandir l'image"><svg><use href="#icon-expand"></use></svg></button>
+            </figure>
+            <div class="split-content">
+              <h3 class="split-block-heading reveal">{{ content.servicesDetail.electrique.selection.heading }}</h3>
+              <ul class="bullet-list">
+                <li class="bullet-item reveal"
+                  *ngFor="let pt of content.servicesDetail.electrique.selection.items; trackBy: trackByIndex">{{ pt }}
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="split split--alt">
+            <figure class="split-media reveal">
+              <img [src]="content.servicesDetail.electrique.harness.image" alt="" class="split-media-img">
+              <button type="button" class="zoom-btn" (click)="$event.stopPropagation(); openLightbox(content.servicesDetail.electrique.harness.image, content.servicesDetail.electrique.harness.heading)" aria-label="Agrandir l'image"><svg><use href="#icon-expand"></use></svg></button>
+            </figure>
+            <div class="split-content">
+              <h3 class="split-block-heading reveal">{{ content.servicesDetail.electrique.harness.heading }}</h3>
+              <ul class="bullet-list">
+                <li class="bullet-item reveal"
+                  *ngFor="let pt of content.servicesDetail.electrique.harness.items; trackBy: trackByIndex">{{ pt }}
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- Électronique ---- -->
+        <div class="service-panel" *ngIf="activeService === 'electronique'">
+          <div class="service-hero reveal">
+            <img [src]="content.servicesDetail.electronique.heroImage" alt="">
+            <h3 class="service-hero-heading">{{ content.servicesDetail.electronique.heading }}</h3>
+          </div>
+
+          <div class="split">
+            <figure class="split-media reveal">
+              <div class="video-frame">
+                <video class="video-el" [poster]="content.servicesDetail.electronique.navigation.image" controls
+                  playsinline preload="none">
+                  <source [src]="content.servicesDetail.electronique.navigation.video" type="video/mp4">
+                </video>
+              </div>
+            </figure>
+            <div class="split-content">
+              <h3 class="split-block-heading reveal">{{ content.servicesDetail.electronique.navigation.heading }}</h3>
+              <ul class="bullet-list">
+                <li class="bullet-item reveal"
+                  *ngFor="let pt of content.servicesDetail.electronique.navigation.items; trackBy: trackByIndex">{{ pt
+                  }}</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="split split--alt">
+            <div class="split-media reveal mini-gallery">
+              <span class="mini-gallery-frame"
+                *ngFor="let img of content.servicesDetail.electronique.switchGallery; trackBy: trackByIndex">
+                <img class="mini-gallery-item" [src]="img" alt="">
+                <button type="button" class="zoom-btn" (click)="$event.stopPropagation(); openLightbox(img, content.servicesDetail.electronique.switchSystem.heading)" aria-label="Agrandir l'image"><svg><use href="#icon-expand"></use></svg></button>
+              </span>
+            </div>
+            <div class="split-content">
+              <h3 class="split-block-heading reveal">{{ content.servicesDetail.electronique.switchSystem.heading }}</h3>
+              <ul class="bullet-list">
+                <li class="bullet-item reveal"
+                  *ngFor="let pt of content.servicesDetail.electronique.switchSystem.items; trackBy: trackByIndex">{{ pt
+                  }}</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="split">
+            <figure class="split-media reveal">
+              <img [src]="content.servicesDetail.electronique.audio.image" alt="" class="split-media-img">
+              <button type="button" class="zoom-btn" (click)="$event.stopPropagation(); openLightbox(content.servicesDetail.electronique.audio.image, content.servicesDetail.electronique.audio.heading)" aria-label="Agrandir l'image"><svg><use href="#icon-expand"></use></svg></button>
+            </figure>
+            <div class="split-content">
+              <h3 class="split-block-heading reveal">{{ content.servicesDetail.electronique.audio.heading }}</h3>
+              <ul class="bullet-list">
+                <li class="bullet-item reveal"
+                  *ngFor="let pt of content.servicesDetail.electronique.audio.items; trackBy: trackByIndex">{{ pt }}
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- Électromécanique ---- -->
+
+        <div class="service-panel" *ngIf="activeService === 'electromecanique'">
+        <div class="service-hero reveal">
+          <img [src]="content.servicesDetail.electromecanique.heroImage" alt="">
+          <h3 class="service-hero-heading">{{ content.servicesDetail.electromecanique.heading }}</h3>
+        </div>
+
+
+
+        <div class="split">
+          <figure class="split-media reveal">
+            <img [src]="content.servicesDetail.electromecanique.generator.image" alt="" class="split-media-img">
+            <button type="button" class="zoom-btn" (click)="$event.stopPropagation(); openLightbox(content.servicesDetail.electromecanique.generator.image, content.servicesDetail.electromecanique.generator.heading)" aria-label="Agrandir l'image"><svg><use href="#icon-expand"></use></svg></button>
+          </figure>
+          <div class="split-content">
+            <h3 class="split-block-heading reveal">{{ content.servicesDetail.electromecanique.generator.heading }}</h3>
+            <ul class="bullet-list">
+              <li class="bullet-item reveal"
+                *ngFor="let pt of content.servicesDetail.electromecanique.generator.items; trackBy: trackByIndex">{{ pt
+                }}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="split split--alt">
+          <figure class="split-media reveal">
+            <img [src]="content.servicesDetail.electromecanique.watermaker.image" alt="" class="split-media-img">
+            <button type="button" class="zoom-btn" (click)="$event.stopPropagation(); openLightbox(content.servicesDetail.electromecanique.watermaker.image, content.servicesDetail.electromecanique.watermaker.heading)" aria-label="Agrandir l'image"><svg><use href="#icon-expand"></use></svg></button>
+          </figure>
+          <div class="split-content">
+            <h3 class="split-block-heading reveal">{{ content.servicesDetail.electromecanique.watermaker.heading }}</h3>
+            <ul class="bullet-list">
+              <li class="bullet-item reveal"
+                *ngFor="let pt of content.servicesDetail.electromecanique.watermaker.items; trackBy: trackByIndex">{{ pt
+                }}</li>
+            </ul>
           </div>
         </div>
       </div>
-    </section>
-  </main>
+</div>
+</section>
 
-  <!-- ===== Pied de page ===== -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-portrait-frame">
-        <img class="footer-portrait" src="assets/brand/engineer-portrait.png" [alt]="content.footer.name">
+<!-- ===== Réalisations (page dédiée, accessible via la nav) ===== -->
+<section class="section section--realisations" id="realisations" *ngIf="currentView === 'realisations'">
+  <div class="section-bg" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="section-inner">
+    <a class="view-back reveal" href="#hero" (click)="$event.preventDefault(); goTo('hero')">&larr; {{
+      content.nav.accueil }}</a>
+    <p class="section-label reveal">{{ content.realisations.label }}</p>
+    <h2 class="section-heading reveal reveal--d1">{{ content.realisations.heading }}</h2>
+
+    <div class="gallery-grid gallery-grid--top">
+      <div class="gallery-card reveal" [class.reveal--d2]="i % 3 === 0" [class.reveal--d3]="i % 3 === 1"
+        [class.reveal--d4]="i % 3 === 2"
+        *ngFor="let g of content.realisations.gallery; let i = index; trackBy: trackByIndex">
+        <div class="gallery-frame">
+          <img class="gallery-img" [src]="g.image" [alt]="g.name">
+          <button type="button" class="zoom-btn" (click)="$event.stopPropagation(); openLightbox(g.image, g.name)" aria-label="Agrandir l'image"><svg><use href="#icon-expand"></use></svg></button>
+        </div>
+        <p class="gallery-name">{{ g.name }}</p>
       </div>
-      <p class="footer-tagline">{{ content.footer.tagline }}</p>
-
-      <div class="divider " aria-hidden="true">
-        <span class="divider-line"></span>
-        <span class="divider-dot"></span>
-        <span class="divider-line"></span>
-      </div>
-
-      <p class="footer-name">{{ content.footer.name }}</p>
-      <p class="footer-role">{{ content.footer.role }}</p>
-
-      <div class="footer-contact">
-        <a class="footer-link" [href]="'tel:' + content.footer.phone">{{ content.footer.phone }}</a>
-        <span class="footer-sep" aria-hidden="true"></span>
-        <a class="footer-link" [href]="'mailto:' + content.footer.email">{{ content.footer.email }}</a>
-      </div>
-
-      <p class="footer-copy">&copy; {{ year }} {{ content.footer.brand }} — {{ content.footer.brandLine }} · {{ content.footer.rights }}</p>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <!-- ===== Retour en haut ===== -->
-  <button
-    type="button"
-    class="back-to-top"
-    [class.visible]="showBackToTop"
-    (click)="scrollToTop()"
-    aria-label="Retour en haut de page">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 19V5"></path>
-      <path d="M6 11l6-6 6 6"></path>
+<!-- ===== Actualités : article (page dédiée, accessible via la nav ou "En savoir plus") ===== -->
+<section class="section section--news-detail" id="news-detail" *ngIf="currentView === 'news'">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="section-inner section-inner--split">
+    <a class="view-back reveal" href="#hero" (click)="$event.preventDefault(); goTo('hero')">&larr; {{
+      content.nav.accueil }}</a>
+    <div class="split">
+      <figure class="split-media reveal">
+        <img [src]="content.newsDetail.storyImage" [alt]="content.newsDetail.heading" class="split-media-img">
+        <button type="button" class="zoom-btn" (click)="$event.stopPropagation(); openLightbox(content.newsDetail.storyImage, content.newsDetail.heading)" aria-label="Agrandir l'image"><svg><use href="#icon-expand"></use></svg></button>
+      </figure>
+      <div class="split-content">
+        <p class="section-label reveal">{{ content.newsDetail.label }}</p>
+        <h2 class="section-heading reveal reveal--d1">{{ content.newsDetail.heading }}</h2>
+        <p class="split-lead reveal reveal--d2">{{ content.newsDetail.storyText }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== Pied de page ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-portrait-frame">
+      <img class="footer-portrait" src="assets/brand/engineer-portrait.png" [alt]="content.footer.name">
+    </div>
+    <p class="footer-tagline">{{ content.footer.tagline }}</p>
+
+    <div class="divider " aria-hidden="true">
+      <span class="divider-line"></span>
+      <span class="divider-dot"></span>
+      <span class="divider-line"></span>
+    </div>
+
+    <p class="footer-name">{{ content.footer.name }}</p>
+    <p class="footer-role">{{ content.footer.role }}</p>
+
+    <div class="footer-contact">
+      <a class="footer-link" [href]="'tel:' + content.footer.phone">{{ content.footer.phone }}</a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <a class="footer-link" [href]="'mailto:' + content.footer.email">{{ content.footer.email }}</a>
+    </div>
+
+    <p class="footer-copy">&copy; {{ year }} {{ content.footer.brand }} — {{ content.footer.brandLine }} · {{
+      content.footer.rights }}</p>
+  </div>
+</footer>
+
+<!-- ===== Retour en haut ===== -->
+<button type="button" class="back-to-top" [class.visible]="showBackToTop" (click)="scrollToTop()"
+  aria-label="Retour en haut de page">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+    stroke-linejoin="round">
+    <path d="M12 19V5"></path>
+    <path d="M6 11l6-6 6 6"></path>
+  </svg>
+</button>
+
+<!-- ===== Visionneuse plein écran ===== -->
+<div class="lightbox" *ngIf="lightboxSrc" (click)="closeLightbox()">
+  <button type="button" class="lightbox-close" (click)="closeLightbox()" aria-label="Fermer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="5" y1="5" x2="19" y2="19"></line>
+      <line x1="19" y1="5" x2="5" y2="19"></line>
     </svg>
   </button>
+  <img class="lightbox-img" [src]="lightboxSrc" [alt]="lightboxAlt" (click)="$event.stopPropagation()">
+</div>
 
 </div>
