@@ -40,3 +40,8 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Fichiers sources bruts du client (non utilisés par le site déployé)
+*.pptx
+*.rar
+/src/assets/site web nav/
