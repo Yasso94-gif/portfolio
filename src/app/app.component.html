@@ -210,11 +210,15 @@
           </div>
 
           <p class="logo-row-label reveal reveal--d4">{{ content.bureauEtude.toolsLabel }}</p>
-          <div class="logo-row">
-            <span class="logo-chip reveal" [class.reveal--d5]="true"
-              *ngFor="let t of content.bureauEtude.tools; trackBy: trackByIndex">
-              <img class="logo-chip-img" [src]="t.image" [alt]="t.name">
-            </span>
+          <div class="logo-row reveal reveal--d5">
+            <div class="logo-track">
+              <span class="logo-chip" *ngFor="let t of content.bureauEtude.tools; trackBy: trackByIndex">
+                <img class="logo-chip-img" [src]="t.image" [alt]="t.name">
+              </span>
+              <span class="logo-chip" *ngFor="let t of content.bureauEtude.tools; trackBy: trackByIndex" aria-hidden="true">
+                <img class="logo-chip-img" [src]="t.image" alt="">
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -320,11 +324,15 @@
           </div>
 
           <p class="logo-row-label reveal">{{ content.servicesDetail.electrique.equipmentLabel }}</p>
-          <div class="logo-row">
-            <span class="logo-chip reveal"
-              *ngFor="let eq of content.servicesDetail.electrique.equipment; trackBy: trackByIndex">
-              <img class="logo-chip-img" [src]="eq.image" [alt]="eq.name">
-            </span>
+          <div class="logo-row reveal">
+            <div class="logo-track">
+              <span class="logo-chip" *ngFor="let eq of content.servicesDetail.electrique.equipment; trackBy: trackByIndex">
+                <img class="logo-chip-img" [src]="eq.image" [alt]="eq.name">
+              </span>
+              <span class="logo-chip" *ngFor="let eq of content.servicesDetail.electrique.equipment; trackBy: trackByIndex" aria-hidden="true">
+                <img class="logo-chip-img" [src]="eq.image" alt="">
+              </span>
+            </div>
           </div>
 
           <div class="split split--alt">
